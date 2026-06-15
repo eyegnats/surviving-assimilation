@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surviving Assimilation</title>
+<style>
+
+.card-link {
+  display: block;
+  margin-top: 8px;
+  margin-right: 36px; /* avoid heart zone */
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* Full-width card images */
+.card-image {
+  width: calc(100%);   /* stretch past padding */
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:#ffffff;color:#111;display:flex;flex-direction:column;height:100vh;line-height: 1.5;} 
+
+.site-header{border-bottom:1px solid #e6e6e6;background: linear-gradient(to right, #ffffff 60%, #f9f9f9);padding-top: 20px;padding-bottom: 10px;}
+
+.header-inner {
+  max-width: 1094px; /* match column width */
+  margin: 0 auto;
+  padding: 0 24px;   /* same as columns-row */
+
+  display: flex;
+  align-items: stretch; /* image still fills height */
+  gap: 12px;
+}
+
+.header-image-wrap {
+  width: 240px;        /* consistent visual width */
+  flex-shrink: 0;
+  overflow: hidden;    /* enables cropping */
+  border-radius: 8px;
+}
+
+.header-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* crop instead of distort */
+  display: block;
+}
+
+.header-copy {
+  padding-top: 10px;
+  padding-bottom: 0; /* CRITICAL */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+.header-copy h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-0.02em}
+
+.subtitle{margin-top:4px;margin-bottom: 6px;color:#666;font-size:18px;line-height:1.4}
+
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+  }
+
+  .header-image-wrap {
+    width: 100%;
+    height: 120px;   /* banner height */
+  }
+}
+
+.header-image{display:block;margin:16px auto 8px auto;max-width:220px;height:auto}
+header h1{margin:0;font-size:28px;font-weight:600;letter-spacing:-0.02em}
+header p{margin-top:6px;color:#666;font-size:14px}
+
+.header-copy h1 {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.header-copy h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 96px;        
+  height: 2px;        
+  border-radius: 1px;
+  background: #e63946;
+}
+
+
+
+.expand-tip {
+  font-size: 14px;
+  color: #888;
+  margin-top: auto;     /* pushes to image bottom */
+}
+
+
+/* responsive column layout */
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  justify-content: center;
+  gap: 18px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  max-height: calc(100vh - 210px);
+  overflow: visible;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+  .container { grid-template-columns: repeat(auto-fit, minmax(260px, 300px)); }
+}
+@media (max-width: 900px) {
+  .container { grid-template-columns: repeat(auto-fit, minmax(260px, 300px)); }
+}
+@media (max-width: 520px) {
+  .container { grid-template-columns: 1fr; justify-items: center; }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid #e8e8e8;
+  background: #ffffff;
+}
+
+.column-scroll {
+  flex: 1;                 /* fills remaining space */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+}
+
+
+.card{background:#fff;border:1px solid #ececec;position: relative;border-radius:8px;margin-bottom:12px;padding:10px;cursor:pointer;transition:transform .08s ease,box-shadow .08s ease,opacity .35s ease;opacity:0}
+.card.loaded{opacity:1}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,0.06)}
+
+
+/* Disable hover motion for subtitle / no-link cards (EXCEPT YouTube) */
+.card:not(:has(a.card-link)):not(:has(.yt-thumb)):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Remove hover lift on title-only cards (EXCEPT YouTube) */
+.card:has(h3):not(:has(a.card-link)):not(:has(.yt-thumb)):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.section-group {
+  margin-bottom: 18px;
+}
+
+.section-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  margin: 8px 0 6px;
+  padding: 6px 8px;
+  background: #f5f5f5;
+  border-radius: 6px;
+}
+
+.section-body {
+  display: flex;
+  flex-direction: column;
+}
+``
+
+
+/* Full-width preview images with bookmark-safe spacing */
+.card img.card-image {
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+  max-height: 120px;            /* slightly smaller than before */
+  object-fit: cover;
+
+  margin: 30px 0px 0px 0px;      /* ✅ push image down */
+  padding: 0 !important;
+  background: none !important;
+
+  border-radius: 8px;
+  display: block;
+}
+
+/* YouTube thumbnails override */
+.yt-thumb {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+  background: none !important;
+  border-radius: 8px !important;
+  display: block !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card .yt-thumb {
+  margin-top: 30px;
+}
+
+/* Make YouTube thumbnail wrapper behave as part of the card */
+.card > div:has(.yt-thumb) {
+  pointer-events: none;
+}
+
+.card h3{margin:4px 0 4px;font-size:18px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.card p{margin:0;font-size:16px;color:#666;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+
+.skeleton{pointer-events:none;opacity:1}
+.skeleton div{border-radius:6px}
+
+.sk-img{width:100%;aspect-ratio:16/9;margin-bottom:6px}
+.sk-title{height:14px;width:70%;margin:6px 0}
+.sk-desc{height:12px;width:90%}
+
+.skeleton .sk-img,
+.skeleton .sk-title,
+.skeleton .sk-desc{
+ background:linear-gradient(90deg,#f0f0f0 25%,#e6e6e6 37%,#f0f0f0 63%);
+ background-size:400% 100%;
+ animation:shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer{
+ 0%{background-position:100% 0}
+ 100%{background-position:-100% 0}
+}
+
+/* footer */
+.floating-footer-logo {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 1000;
+  opacity: 0.9;
+}
+
+.floating-footer-logo img {
+  width: 120px;   /* adjust size as desired */
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .floating-footer-logo img {
+    width: 100px;
+  }
+}
+
+/* column title card */
+.column-title {
+  font-size: 16px;
+  font-weight: 700;
+  min-height: 64px;                 /* ensures consistent height */
+  padding: 12px 14px;
+  margin: 0;
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  /* Visual distinction */
+  background: none;
+  border-bottom: 2px solid #e63946; /* echoes your heart accent */
+  border-radius: 10px 10px 0 0;
+
+  /* Text safety */
+  line-height: 1.25;
+}
+
+/* Close button */
+.close-expanded {
+  position: sticky;
+  top: 6px;
+  float: right;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #eee;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  z-index: 20;
+}
+.close-expanded:hover {
+  background: #ddd;
+}
+
+.bookmark {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  color: #555;
+  z-index: 5;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.bookmark svg {
+  transition: transform 0.15s ease;
+}
+.bookmark.active svg {
+  transform: scale(1.1);
+}
+
+.bookmark:hover {
+  transform: scale(1.15);
+  color: #c1121f;
+}
+
+.bookmark.active {
+  color: #e63946;
+}
+
+.bookmark:not(.active) {
+  color: rgba(0,0,0,0.45);
+}
+
+/* Always show heart if card is bookmarked */
+.card .bookmark.active {
+  display: block !important;
+  opacity: 1;
+}
+
+/* Ensure bookmark is above YouTube thumbnail overlays */
+.card .bookmark {
+  z-index: 20 !important;
+}
+
+/* Hide bookmark only on text-only cards */
+.card.text-only .bookmark {
+  display: none;
+}
+
+/* ================================
+   TEXT-ONLY CARDS: SHOW ALL TEXT
+   ================================ */
+
+/* Allow full title text */
+.card.text-only h3 {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: unset !important;
+  overflow: visible !important;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Allow full body text */
+.card.text-only p {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: unset !important;
+  overflow: visible !important;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+
+/* Backdrop for dimming */
+#backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 5;
+}
+
+#backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Slide + fade animation */
+@keyframes slideFadeIn {
+  from { transform: translate(-50%, -20px); opacity: 0; }
+  to   { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* Snap-back animation */
+@keyframes snapBack {
+  from { transform: translate(-50%, 0) scale(1.02); }
+  to   { transform: translate(-50%, 0) scale(1); }
+}
+
+.column.snap-back {
+  animation: snapBack 0.2s ease;
+}
+
+/* Close button above expanded column */
+#close-expanded-btn {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #d0d0d0;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.15s ease;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#close-expanded-btn:hover {
+  transform: scale(1.08);
+  background: #f7f7f7;
+}
+
+#close-expanded-btn.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#open-bookmarks {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+#open-bookmarks:hover {
+  background: #f5f5f5;
+}
+
+#close-bookmarks {
+  pointer-events: auto;
+  z-index: 401;
+}
+
+/* Sticky header inside expanded column */
+.column.expanded .column-title {
+  position: sticky;
+  top: 0;
+  background: #ffffff; /* solid white */
+  padding: 18px 0;
+  border-radius: 10px 10px 0 0;
+  width: 100%;
+  z-index: 70;
+  border-bottom: 1px solid #dcdcdc;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08); /* stronger separation */
+
+}
+
+.columns-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: flex-start;
+  column-gap: 16px;
+  padding: 0 24px;
+}
+
+.columns-actions {
+  justify-self: start;
+  margin-top: 24px;
+}
+
+
+/* Button styling (reuse your existing styles) */
+.columns-actions #open-bookmarks {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.columns-actions #open-bookmarks:hover {
+  background: #f5f5f5;
+}
+
+
+
+/* Shorter scrollbars everywhere */
+*::-webkit-scrollbar {
+  width: 10px;   /* normal thickness */
+}
+
+*::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+  background-clip: content-box; /* allows padding to shorten track */
+  padding-top: 12px;            /* shortens scrollbar */
+  padding-bottom: 12px;         /* shortens scrollbar */
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+
+#bookmarks-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 100%);
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -8px 0 25px rgba(0,0,0,0.25);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Always show and enable hearts inside the bookmarks panel */
+#bookmarks-panel .bookmark {
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+#bookmarks-panel .card {
+  position: relative;
+}
+
+#bookmarks-panel.active {
+  transform: translateX(0);
+}
+
+#bookmarks-header {
+  height: 56px;
+  padding: 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+}
+
+#close-bookmarks {
+  font-size: 26px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#bookmarks-content {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+
+/* ================================
+   OVERLAY COLUMN (CLONED)
+   ================================ */
+
+#overlay-column {
+  position: fixed;
+  top: 60px; /* below header */
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 95vw);
+  height: calc(90vh - 80px);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.28);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  overflow: hidden;
+  animation: overlayIn 0.35s ease forwards;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+
+}
+
+#overlay-column .column-title {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  padding: 18px 0;
+  border-bottom: 1px solid #ddd;
+  z-index: 5;
+
+  column-span: all;
+  width: 100%;
+  margin-bottom: 20px;
+  
+  text-align: center;
+  font-size: 18px;
+  background: white;
+
+}
+
+#overlay-column .column-scroll {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#overlay-column .column-scroll {
+  display: block;       /* normal flow */
+  padding: 20px;
+}
+
+#overlay-column .card {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+/* Close button inside overlay */
+#overlay-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#overlay-close:hover {
+  background: #f5f5f5;
+  transform: scale(1.08);
+}
+
+#youtube-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 22px;
+  line-height: 32px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#youtube-close:hover {
+  background: #f2f2f2;
+  transform: scale(1.08);
+}
+
+
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-image-wrap">
+      <img src="https://i.ytimg.com/vi/3HlJ7_V9U-0/maxresdefault.jpg" alt="Header image" />
+    </div>
+    <div class="header-copy">
+      <h1>Surviving Assimilation</h1>
+
+      <p class="subtitle">
+        Check out the links below to explore your topic.
+      </p>
+
+      <p class="expand-tip">
+        Tip: click any column title to expand it.
+      </p>
+    </div>
+  </div>
+</header>
+
+<div class="columns-row">
+  <div></div> <!-- left spacer -->
+
+  <div class="container" id="columns"></div>
+
+  <div class="columns-actions">
+    <button id="open-bookmarks">❤️ My Bookmarks</button>
+  </div>
+</div>
+
+<div id="backdrop"></div>
+<!-- YOUTUBE MODAL -->
+<div id="youtube-modal" style="
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(800px, 90vw);
+  height: min(450px, 60vh);
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  display: none;
+  flex-direction: column;
+  z-index: 300;
+  overflow: hidden;
+">
+
+  <button id="youtube-close">×</button>
+
+  <div style="
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid #ddd;
+  " id="youtube-modal-title"></div>
+
+  <iframe
+    id="youtube-iframe"
+    width="100%"
+    height="100%"
+    style="border:0; flex:1;"
+    allowfullscreen
+  ></iframe>
+</div>
+<div id="close-expanded-btn">×</div>
+
+<!-- Inline SVG templates -->
+<svg style="display:none;">
+  <symbol id="heart-outline" viewBox="0 0 24 24">
+    <path
+      d="M12.1 21.35l-1.1-1.02C5.14 15.36 2 12.28 2
+         8.5 2 5.42 4.42 3 7.5 3
+         c1.74 0 3.41.81 4.5 2.09
+         C13.09 3.81 14.76 3 16.5 3
+         19.58 3 22 5.42 22 8.5
+         c0 3.78-3.14 6.86-8.9 11.83z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+  </symbol>
+
+  <symbol id="heart-filled" viewBox="0 0 24 24">
+    <path
+      d="M12.1 21.35l-1.1-1.02C5.14 15.36 2 12.28 2
+         8.5 2 5.42 4.42 3 7.5 3
+         c1.74 0 3.41.81 4.5 2.09
+         C13.09 3.81 14.76 3 16.5 3
+         19.58 3 22 5.42 22 8.5
+         c0 3.78-3.14 6.86-8.9 11.83z"
+      fill="currentColor"
+    />
+  </symbol>
+</svg>
+
+<script>
+
+const columnTitles = [
+  "Videos",
+  "Student Interviews",
+];
+
+let data = []; // global replacement for hard-coded data
+
+function generateId(row) {
+  const base = `${row.title || ""}-${row.link || ""}-${row.category || ""}`;
+  return base
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+const RAW_DATA = [
+  {
+    "category": "Videos",
+    "section": "",
+    "title": "Interview with Secretary of the Interior Deb Haaland (Laguna Pueblo) ",
+    "description": "",
+    "link_title": "",
+    "link": "https://www.youtube.com/watch?v=3HlJ7_V9U-0",
+    "cover_image": ""
+  },
+  {
+    "category": "Videos",
+    "section": "",
+    "title": "Search for Justice in Oklahoma",
+    "description": "",
+    "link_title": "",
+    "link": "https://www.youtube.com/watch?v=ddk0C47a1m8",
+    "cover_image": ""
+  },
+  {
+    "category": "Videos",
+    "section": "",
+    "title": "Interview with Arizona State Professor K. Tsianina Lomawaima (Creek, daughter of Chilocco student Curtis Thorpe Carr)",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/380615832",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Videos",
+    "section": "",
+    "title": "Genoa Indian Boarding School Remembered",
+    "description": "",
+    "link_title": "",
+    "link": "https://www.youtube.com/watch?v=F1m9lwtE_Ic",
+    "cover_image": ""
+  },
+  {
+    "category": "Videos",
+    "section": "",
+    "title": "Schools tried to forcibly assimilate Indigenous kids. Can the U.S. make amends?",
+    "description": "",
+    "link_title": "",
+    "link": "https://www.youtube.com/watch?v=gRNcCCgnauI",
+    "cover_image": ""
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Augustina Warledo (Seminole, attended Carter Seminary)",
+    "description": "",
+    "link_title": "",
+    "link": "https://www.youtube.com/watch?v=YcSU2C8Pz1Y",
+    "cover_image": ""
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Curtis Thorpe Carr (Creek, attended Chilocco Indian School) Clip 1",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/381350564",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Curtis Thorpe Carr (Creek, attended Chilocco Indian School) Clip 2",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/381355330",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Curtis Thorpe Carr (Creek, attended Chilocco Indian School) Clip 3",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/381352168",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Pablita Velarde (Santa Clara Pueblo) Remembers the Positive Impact that Her Art Teacher at Santa Fe Indian School, Dorothy Dunn, Had on Her Life",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/381369253",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Adam Fortunate Eagle (Red Lake Chippewa, attended Pipestone & Haskell): Clip 1\n",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/380282004",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Adam Fortunate Eagle (Red Lake Chippewa, attended Pipestone & Haskell): Clip 2\n",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/380616952",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Adam Fortunate Eagle (Red Lake Chippewa, attended Pipestone & Haskell): Clip 3\n",
+    "description": "",
+    "link_title": "vimeo.com",
+    "link": "https://vimeo.com/381359155",
+    "cover_image": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/phoenix/Freeport-McMoRan-Plaza-2_0BC220A3-5CF2-4727-BBC62E3AA8578577_c9444371-bf35-4114-822e2db2d0b9ec39.jpg"
+  },
+  {
+    "category": "Student Interviews",
+    "section": "",
+    "title": "Interview with Andrew Windyboy (Chippewa/Cree, attended Wahpeton & Flandreau)",
+    "description": "",
+    "link_title": "",
+    "link": "https://www.youtube.com/watch?v=qDshQTBh5d4",
+    "cover_image": ""
+  }
+];
+
+function loadSheetData() {
+  const seenIds = new Set();
+
+  data = RAW_DATA.map(row => {
+    let id = generateId(row);
+    let counter = 1;
+
+    while (seenIds.has(id)) {
+      id = `${id}-${counter++}`;
+    }
+
+    seenIds.add(id);
+
+    return {
+      id,
+      title: row.title?.trim(),
+      description: row.description?.trim() || "",
+      url: row.link?.trim() || "",
+      linkTitle: row.link_title?.trim() || "",
+      category: row.category?.trim() || "",
+      section: row.section?.trim() || "",
+      image: row.cover_image?.trim() || ""
+    };
+  });
+
+  return data;
+}
+
+function createSkeletonCard(){
+ const card=document.createElement("div");
+ card.className="card skeleton";
+ card.innerHTML=`
+   <div class="sk-img"></div>
+   <div class="sk-title"></div>
+   <div class="sk-desc"></div>
+ `;
+ return card;
+}
+
+function isYouTube(url) {
+  return (
+    url.includes("youtube.com") ||
+    url.includes("youtu.be")
+  );
+}
+
+function getYouTubeID(url) {
+  try {
+    const u = new URL(url);
+
+    // youtu.be/<id>
+    if (u.hostname === "youtu.be") {
+      return u.pathname.slice(1);
+    }
+
+    // youtube.com/watch?v=<id>
+    if (u.searchParams.get("v")) {
+      return u.searchParams.get("v");
+    }
+
+    // youtube.com/shorts/<id>
+    if (u.pathname.startsWith("/shorts/")) {
+      return u.pathname.split("/shorts/")[1];
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const BOOKMARK_KEY = "bookmarkedCards";
+
+function getBookmarks() {
+  try {
+    return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function isBookmarked(cardId) {
+  return getBookmarks().includes(cardId);
+}
+
+function toggleBookmark(cardId) {
+  const bookmarks = new Set(getBookmarks());
+
+  if (bookmarks.has(cardId)) {
+    bookmarks.delete(cardId);
+  } else {
+    bookmarks.add(cardId);
+  }
+
+  localStorage.setItem(
+    BOOKMARK_KEY,
+    JSON.stringify([...bookmarks])
+  );
+}
+
+function getBookmarkedSites() {
+  const bookmarkedIds = new Set(getBookmarks());
+  return data.filter(item => bookmarkedIds.has(item.id));
+}
+
+function renderBookmarksPanel() {
+  const container = document.getElementById("bookmarks-content");
+  container.innerHTML = "";
+
+  const bookmarks = getBookmarkedSites();
+
+  if (bookmarks.length === 0) {
+    container.innerHTML = `
+      <p style="color:#888; font-size:14px;">
+        No bookmarks yet.
+      </p>
+    `;
+    return;
+  }
+
+  bookmarks.forEach(site => {
+    const card = document.createElement("div");
+    card.className = "card";
+    fillCard(card, site, site.url);
+    container.appendChild(card);
+  });
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const openBtn = document.getElementById("open-bookmarks");
+  const closeBtn = document.getElementById("close-bookmarks");
+  const panel = document.getElementById("bookmarks-panel");
+  const backdrop = document.getElementById("backdrop");
+
+  openBtn.onclick = () => {
+    renderBookmarksPanel();
+    panel.classList.add("active");
+    backdrop.classList.add("active");
+  };
+
+  closeBtn.onclick = closeBookmarks;
+  backdrop.onclick = closeBookmarks;
+});
+
+
+function closeBookmarks() {
+  const panel = document.getElementById("bookmarks-panel");
+  const backdrop = document.getElementById("backdrop");
+
+  panel.classList.remove("active");
+  backdrop.classList.remove("active");
+}
+
+function syncHeartState(cardId) {
+  const isActive = isBookmarked(cardId);
+
+  document
+    .querySelectorAll(`.card[data-card-id="${cardId}"]`)
+    .forEach(card => {
+      const heart = card.querySelector(".bookmark");
+      if (!heart) return;
+
+      heart.classList.toggle("active", isActive);
+      heart.innerHTML = heartSVG(isActive);
+    });
+}
+
+function fillCard(card, info, url) {
+  card.dataset.cardId = info.id;
+  if (!info.image && !isYouTube(url)) {
+    card.classList.add("text-only");
+  }
+  const bookmarked = isBookmarked(info.id);
+  const title = info.title || "Untitled";
+  const hasDescription = Boolean(info.description);
+  const hasLink = Boolean(info.url);
+  const hasImage = Boolean(info.image);
+
+  card.classList.add("loaded");
+  card.classList.remove("skeleton");
+  
+  /* ==========================
+     YOUTUBE CARD
+  ========================== */
+  if (isYouTube(url)) {
+    const videoID = getYouTubeID(url);
+
+    card.innerHTML = `
+      <div class="bookmark ${bookmarked ? "active" : ""}">
+        ${heartSVG(bookmarked)}
+      </div>
+
+      <div style="position:relative; border-radius:8px; overflow:hidden; margin-bottom:10px;">
+        <img
+          class="yt-thumb"
+          src="https://img.youtube.com/vi/${videoID}/hqdefault.jpg"
+          referrerpolicy="no-referrer"
+        />
+
+        <div style="
+          position:absolute;
+          inset:0;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          background:transparent;
+        ">
+          <div style="
+            width:60px;
+            height:60px;
+            border-radius:50%;
+            background:white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            box-shadow:0 4px 12px rgba(0,0,0,0.25);
+          ">
+            <div style="
+              width:0;
+              height:0;
+              border-top:12px solid transparent;
+              border-bottom:12px solid transparent;
+              border-left:18px solid red;
+              margin-left:4px;
+            "></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>${info.title || ""}</h3>
+      <p>${info.description || ""}</p>
+    `;
+
+    const heart = card.querySelector(".bookmark");
+
+    heart.onclick = (e) => {
+      e.stopPropagation();
+
+      toggleBookmark(info.id);
+
+      const isActive = isBookmarked(info.id);
+      heart.classList.toggle("active", isActive);
+      heart.innerHTML = heartSVG(isActive);
+
+      const bookmarksPanel = document.getElementById("bookmarks-panel");
+
+      if (bookmarksPanel.contains(card) && !isActive) {
+        // ✅ First sync column hearts
+        syncHeartState(info.id);
+
+        // ✅ Then remove bookmark-panel card
+        card.style.opacity = "0";
+        setTimeout(() => card.remove(), 300);
+        return;
+      }
+      
+      // ✅ NEW: sync heart state everywhere
+      syncHeartState(info.id);
+
+      // ✅ Otherwise (main columns), re-render panel normally
+      renderBookmarksPanel();
+    };
+
+
+    card.onclick = (e) => {
+      e.stopPropagation();
+      openYouTubeModal(videoID, title);
+    };
+
+    requestAnimationFrame(() => card.classList.add("loaded"));
+    return;
+  }
+
+  /* ==========================
+     NORMAL LINK CARD
+  ========================== */
+
+  let imageHTML = hasImage
+    ? `<img class="card-image" src="${info.image}" alt="">`
+    : "";
+
+  let descriptionHTML = hasDescription
+    ? `<p>${info.description || ""}</p>`
+    : "";
+
+  let linkHTML = hasLink
+    ? `
+      <a
+        href="${info.url}"
+        target="_blank"
+        rel="noopener"
+        class="card-link"
+        onclick="event.stopPropagation()"
+      >
+        🔗 ${info.linkTitle || "Visit resource"}
+      </a>
+      `
+    : "";
+
+  card.innerHTML = `
+    <div class="bookmark ${bookmarked ? "active" : ""}">
+      ${heartSVG(bookmarked)}
+    </div>
+    ${imageHTML}
+    <h3>${title}</h3>
+    ${descriptionHTML}
+    ${linkHTML}
+  `;
+
+
+  const heart = card.querySelector(".bookmark");
+
+  heart.onclick = (e) => {
+    e.stopPropagation();
+
+    toggleBookmark(info.id);
+
+    const isActive = isBookmarked(info.id);
+    heart.classList.toggle("active", isActive);
+    heart.innerHTML = heartSVG(isActive);
+
+    const bookmarksPanel = document.getElementById("bookmarks-panel");
+
+    if (bookmarksPanel.contains(card) && !isActive) {
+      // ✅ First sync column hearts
+      syncHeartState(info.id);
+
+      // ✅ Then remove bookmark-panel card
+      card.style.opacity = "0";
+      setTimeout(() => card.remove(), 300);
+      return;
+    }
+    
+    // ✅ NEW: sync heart state everywhere
+    syncHeartState(info.id);
+
+
+    // ✅ Otherwise (main columns), re-render panel normally
+    renderBookmarksPanel();
+  };
+
+
+  if (hasLink) {
+    card.style.cursor = "pointer";
+    card.onclick = () => window.open(info.url, "_blank");
+  } else {
+    card.style.cursor = "default";
+  }
+
+  requestAnimationFrame(() => card.classList.add("loaded"));
+}
+
+function openOverlayColumn(originalColumn) {
+  if (document.getElementById("overlay-column")) return;
+
+  const backdrop = document.getElementById("backdrop");
+  backdrop.classList.add("active");
+
+  const overlay = document.createElement("div");
+  overlay.id = "overlay-column";
+  overlay.classList.add("column");
+
+  // Prevent clicks inside the overlay from closing it
+  overlay.addEventListener("click", e => e.stopPropagation());
+
+  const title = originalColumn.querySelector(".column-title").cloneNode(true);
+
+  const scroll = document.createElement("div");
+  scroll.className = "column-scroll";
+
+  // get category from column title
+  const category = originalColumn.querySelector(".column-title").textContent;
+
+  // filter data
+  const filtered = data.filter(site => site.category === category);
+
+  // rebuild cards properly
+  filtered.forEach(site => {
+    const card = document.createElement("div");
+    card.className = "card";
+    fillCard(card, site, site.url); // ✅ rebinds all events
+    scroll.appendChild(card);
+  });
+
+
+  const closeBtn = document.createElement("button");
+  closeBtn.id = "overlay-close";
+  closeBtn.textContent = "×";
+  closeBtn.addEventListener("click", closeOverlayColumn);
+
+  overlay.appendChild(closeBtn);
+  overlay.appendChild(title);
+  overlay.appendChild(scroll);
+
+  // ✅ IMPORTANT FIX
+  document.documentElement.appendChild(overlay);
+
+  // Close when clicking outside
+  backdrop.addEventListener("click", closeOverlayColumn, { once: true });
+}
+
+function closeOverlayColumn() {
+  const overlay = document.getElementById("overlay-column");
+  const backdrop = document.getElementById("backdrop");
+
+  if (overlay) overlay.remove();
+  backdrop.classList.remove("active");
+  backdrop.onclick = null;
+}
+
+
+async function init() {
+  loadSheetData();
+
+  const columnsContainer = document.getElementById("columns");
+  const columns = {};
+
+  // Create columns
+  columnTitles.forEach(title => {
+    const col = document.createElement("div");
+    col.className = "column";
+
+    const header = document.createElement("h2");
+    header.textContent = title;
+    header.className = "column-title";
+
+    const scrollArea = document.createElement("div");
+    scrollArea.className = "column-scroll";
+
+    col.appendChild(header);
+    col.appendChild(scrollArea);
+    columnsContainer.appendChild(col);
+
+    columns[title] = scrollArea;
+  });
+
+  enableColumnExpansion();
+
+  data.forEach(site => {
+    const column = columns[site.category];
+    if (!column) return;
+
+    // ✅ Create section group if it doesn't exist
+    let sectionGroup = column.querySelector(
+      `[data-section="${site.section}"]`
+    );
+
+    if (!sectionGroup) {
+      sectionGroup = document.createElement("div");
+      sectionGroup.className = "section-group";
+      sectionGroup.dataset.section = site.section;
+
+      const sectionHeader = document.createElement("div");
+      sectionHeader.className = "section-header";
+      sectionHeader.textContent = site.section;
+
+      const sectionBody = document.createElement("div");
+      sectionBody.className = "section-body";
+
+      sectionGroup.appendChild(sectionHeader);
+      sectionGroup.appendChild(sectionBody);
+      column.appendChild(sectionGroup);
+    }
+
+    const sectionBody = sectionGroup.querySelector(".section-body");
+
+    const card = document.createElement("div");
+    card.className = "card";
+    fillCard(card, site, site.url);
+
+    sectionBody.appendChild(card);
+  });
+}
+
+function enableColumnExpansion() {
+  const container = document.getElementById("columns");
+  const columns = Array.from(container.getElementsByClassName("column"));
+
+  columns.forEach(col => {
+    const title = col.querySelector(".column-title");
+    title.style.cursor = "pointer";
+
+    title.addEventListener("click", () => {
+      openOverlayColumn(col);
+    });
+  });
+}
+
+function openYouTubeModal(videoID, title) {
+  const modal = document.getElementById("youtube-modal");
+  const iframe = document.getElementById("youtube-iframe");
+  const titleEl = document.getElementById("youtube-modal-title");
+  const backdrop = document.getElementById("backdrop");
+
+  titleEl.textContent = title;
+
+  // Show modal first (so it has real size)
+  modal.style.display = "flex";
+  backdrop.classList.add("active");
+
+  // Delay iframe load so YouTube sees correct dimensions
+  setTimeout(() => {
+    iframe.src = `https://www.youtube.com/embed/${videoID}`;
+  }, 50);
+
+  backdrop.onclick = closeYouTubeModal;
+}
+
+function closeYouTubeModal() {
+  const modal = document.getElementById("youtube-modal");
+  const iframe = document.getElementById("youtube-iframe");
+  const backdrop = document.getElementById("backdrop");
+
+  modal.style.display = "none";
+  backdrop.classList.remove("active");
+
+  // Clear AFTER hiding to avoid flicker
+  setTimeout(() => {
+    iframe.src = "";
+  }, 50);
+
+  backdrop.onclick = null;
+}
+
+function heartSVG(isActive) {
+  return `
+    <svg viewBox="0 0 24 24" width="26" height="26">
+      <use href="#${isActive ? "heart-filled" : "heart-outline"}"></use>
+    </svg>
+  `;
+}
+
+init();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const openBtn = document.getElementById("open-bookmarks");
+  const closeBtn = document.getElementById("close-bookmarks");
+  const panel = document.getElementById("bookmarks-panel");
+  const backdrop = document.getElementById("backdrop");
+
+  openBtn.addEventListener("click", () => {
+    renderBookmarksPanel();
+    panel.classList.add("active");
+    backdrop.classList.add("active");
+  });
+
+  closeBtn.addEventListener("click", closeBookmarks);
+
+  backdrop.addEventListener("click", () => {
+    // ✅ If a column is expanded, close it
+
+    // ✅ Otherwise, close bookmarks panel if open
+    if (panel.classList.contains("active")) {
+      closeBookmarks();
+    }
+  });
+
+});
+
+document.getElementById("youtube-close").onclick = closeYouTubeModal;
+
+</script>
+
+<div id="bookmarks-panel">
+  <div id="bookmarks-header">
+    <span>❤️ My Bookmarks</span>
+    <button id="close-bookmarks">×</button>
+  </div>
+
+  <div id="bookmarks-content"></div>
+</div>
+
+
+<div class="floating-footer-logo">
+  <img
+    src="https://k20center.ou.edu/wp-content/uploads/2020/02/k20center-logo-full-1.png"
+    alt="K20 Center logo"
+  />
+</div>
+
+
+</body>
+</html>
